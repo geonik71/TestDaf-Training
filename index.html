@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101a2d"><title>TestDaF Schreibtraining</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><div class="brand-mark">T</div><div><strong>TestDaF</strong><span>Schreibtraining</span></div></div>
+    <div class="side-label">ÜBUNGSBEREICHE</div>
+    <nav id="sectionNav" class="section-nav">
+      <button class="nav-item active" data-section="all"><span>Alle Übungen</span><b>150</b></button>
+      <button class="nav-item" data-section="t1p1"><span>Typ 1 · Teil I</span><b>50</b></button>
+      <button class="nav-item" data-section="t1p2"><span>Typ 1 · Teil II</span><b>50</b></button>
+      <button class="nav-item" data-section="t2"><span>Typ 2 · Textwiedergabe</span><b>50</b></button>
+    </nav>
+    <div class="side-note"><div class="note-icon">✦</div><strong>Dein Lernfortschritt</strong><p id="progressText">0 von 150 Übungen abgeschlossen</p><div class="progress-track"><i id="progressBar"></i></div></div>
+    <div class="sidebar-foot">Lokaler Lernstand · nur auf diesem Gerät</div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar"><button class="mobile-menu" id="menuBtn" aria-label="Menü">☰</button><div class="crumb">SCHREIBEN <span>/</span> <b id="crumbSection">ALLE ÜBUNGEN</b></div><div class="top-actions"><span class="offline-dot"></span><span>Offline verfügbar</span></div></header>
+    <section class="welcome" id="welcome">
+      <div><div class="eyebrow">DIGITALER TESTDAF · SCHRIFTLICHER AUSDRUCK</div><h1>Schreiben. Üben.<br><em>Sicherer werden.</em></h1><p>Trainiere mit 150 Aufgaben aus deiner Übungssammlung. Wähle eine Aufgabe, schreibe deinen Text und überprüfe ihn anschließend.</p></div>
+      <div class="welcome-stat"><strong>150</strong><span>ÜBUNGEN</span><div class="stat-line"></div><small>3 Aufgabengruppen</small></div>
+    </section>
+    <section class="library-head"><div><h2>Übungsbibliothek</h2><p>Wähle eine Aufgabe, um dein Schreibtraining zu starten.</p></div><div class="library-tools"><label class="search"><span>⌕</span><input id="searchInput" type="search" placeholder="Thema suchen …"></label><select id="statusFilter" aria-label="Status filtern"><option value="all">Alle Status</option><option value="todo">Offen</option><option value="done">Abgeschlossen</option></select></div></section>
+    <section class="exercise-grid" id="exerciseGrid"></section>
+    <section class="workspace hidden" id="workspace">
+      <div class="workspace-head"><button class="back-btn" id="backBtn">← Zurück zur Übersicht</button><div class="workspace-tools"><span class="mode-pill" id="modePill">ÜBUNGSMODUS</span><button class="icon-btn" id="fontDown" title="Text kleiner">A−</button><button class="icon-btn" id="fontUp" title="Text größer">A+</button></div></div>
+      <div class="task-heading"><div><div class="eyebrow" id="taskSection">AUFGABENTYP</div><h1 id="taskTitle">Thema</h1><p id="taskMeta"></p></div><div class="timer-card" id="timerCard"><span>VERBLEIBENDE ZEIT</span><strong id="timer">30:00</strong><div class="timer-actions"><button id="timerStart">Start</button><button id="timerReset">Zurücksetzen</button></div></div></div>
+      <div class="workspace-layout">
+        <div class="task-column">
+          <article class="panel prompt-panel"><div class="panel-head"><div><span class="panel-kicker">AUFGABENSTELLUNG</span><h3>Deine Schreibaufgabe</h3></div><span class="source-tag">Originalmaterial</span></div><div id="promptText" class="prompt-text"></div><details class="source-pages"><summary>Originalseite(n) aus dem PDF anzeigen</summary><div id="sourceImages"></div></details></article>
+          <article class="panel editor-panel"><div class="panel-head"><div><span class="panel-kicker">DEIN TEXT</span><h3>Schreibbereich</h3></div><span class="autosave" id="saveState">● Lokal gespeichert</span></div><textarea id="answer" placeholder="Schreibe deine Antwort auf Deutsch …" spellcheck="true"></textarea><div class="editor-foot"><div class="word-stats"><strong id="wordCount">0</strong><span>WÖRTER</span><span class="word-target" id="wordTarget">Mindestens 200 Wörter</span></div><div class="editor-buttons"><button class="btn-light" id="clearBtn">Löschen</button><button class="btn-primary" id="finishBtn">Antwort abschließen</button></div></div></article>
+        </div>
+        <aside class="review-column">
+          <article class="panel mode-panel"><span class="panel-kicker">TRAININGSEINSTELLUNG</span><h3>Arbeitsmodus</h3><div class="mode-switch"><button id="practiceMode" class="selected">Üben</button><button id="examMode">Prüfung</button></div><p id="modeDescription">Du kannst jederzeit pausieren und deinen Text bearbeiten.</p></article>
+          <article class="panel checklist-panel"><span class="panel-kicker">SELBSTBEWERTUNG</span><h3>Prüfe deinen Text</h3><p class="muted">Markiere die Punkte, die du erfüllt hast.</p><div id="checklist"></div><div class="check-score"><strong id="checkScore">0/6</strong><span>erfüllte Kriterien</span></div></article>
+          <article class="panel ai-panel"><div class="ai-symbol">✧</div><span class="panel-kicker">DETAILLIERTE KI-BEWERTUNG</span><h3>Deinen Text korrigieren lassen</h3><p class="muted">Erhalte eine strukturierte Rückmeldung mit Satz-für-Satz-Korrekturen, Erklärungen, Wortschatzalternativen und einer vorsichtigen Niveau-Einschätzung.</p><button class="btn-dark" id="aiPromptBtn">Bewertung mit ChatGPT starten ↗</button><details class="prompt-preview"><summary>Bewertungsauftrag ansehen / manuell kopieren</summary><textarea id="aiPromptPreview" readonly aria-label="Bewertungsauftrag"></textarea></details><small>Dein Text wird nicht automatisch übertragen. Der Auftrag wird kopiert; füge ihn in ChatGPT ein. Die Einschätzung ist eine Lernhilfe, keine offizielle TestDaF-Bewertung.</small></article>
+          <article class="panel export-panel"><span class="panel-kicker">DEINE ARBEIT</span><h3>Text exportieren</h3><button class="btn-outline" id="downloadBtn">↓ Als TXT herunterladen</button><button class="btn-outline" id="copyBtn">Text kopieren</button></article>
+        </aside>
+      </div>
+    </section>
+    <footer class="footer"><span>TESTDAF SCHREIBTRAINING</span><span>Persönliches Übungswerkzeug · kein offizielles TestDaF-Produkt</span></footer>
+  </main>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script src="app.js"></script>
+</body></html>
